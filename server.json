@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.abhinavm945/aistorehub-discover",
+  "title": "AIStoreHub Discover",
+  "description": "Find AI agent skills, MCP servers, and workflows with GitHub stars, dated static security scan results, and AIStoreHub links.",
+  "version": "0.1.1",
+  "icons": [
+    {
+      "src": "https://www.aistorehub.in/icon-dark.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "websiteUrl": "https://www.aistorehub.in",
+  "repository": {
+    "url": "https://github.com/abhinavm945/aistorehub-discover",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.aistorehub.in/api/v1/mcp/discover"
+    }
+  ]
+}
