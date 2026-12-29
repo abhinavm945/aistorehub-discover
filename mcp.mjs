@@ -54,7 +54,7 @@ export function dailyCounter(directory) {
       } catch (err) {
         if (err.code !== "ENOENT") throw err;
       }
-      counts[tool]++;
+      counts[tool] = (counts[tool] || 0) + 1;
       await writeFile(file + ".tmp", JSON.stringify(counts) + "\n", { mode: 0o600 });
       await rename(file + ".tmp", file);
       warned = false;
@@ -214,6 +214,54 @@ export function createMcpHttpServer(
               });
             } catch {
               return error("Discover listing unavailable.");
+            }
+          }
+        );
+
+        server.registerTool(
+          "security_report",
+          {
+            description: "Retrieve the static AST and prompt-injection security scan report for an AIStoreHub listing.",
+            inputSchema: {
+              id: slug.describe("Exact listing slug returned by search, e.g. 'markdownify-mcp'."),
+            },
+            annotations: { readOnlyHint: true, openWorldHint: false },
+          },
+          async ({ id }) => {
+            count?.("security_report");
+            try {
+              const report = await readDiscover(
+                "/api/v1/systems/community/catalog/" + encodeURIComponent(id) + "/security-report",
+                z.object({}).passthrough()
+              );
+              if (!report) return error("Security report not found.");
+              return result({ id, scanSource: "AIStoreHub catalog scan", report });
+            } catch {
+              return error("Security report unavailable.");
+            }
+          }
+        );
+
+        server.registerTool(
+          "get_config",
+          {
+            description: "Get the verified MCP server.json manifest / client install config for an AIStoreHub MCP listing.",
+            inputSchema: {
+              id: slug.describe("Exact MCP listing slug returned by search, e.g. 'markdownify-mcp'."),
+            },
+            annotations: { readOnlyHint: true, openWorldHint: false },
+          },
+          async ({ id }) => {
+            count?.("get_config");
+            try {
+              const manifest = await readDiscover(
+                "/api/v1/mcp/servers/community/" + encodeURIComponent(id) + "/server.json",
+                z.object({}).passthrough()
+              );
+              if (!manifest) return error("MCP server manifest not found.");
+              return result({ id, manifest });
+            } catch {
+              return error("MCP server manifest unavailable.");
             }
           }
         );

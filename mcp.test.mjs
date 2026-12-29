@@ -53,6 +53,25 @@ test("search and fetch tools return AIStoreHub catalog data and increment dailyC
       );
       return;
     }
+    if (req.url === "/api/v1/systems/community/catalog/markdownify-mcp/security-report") {
+      res.end(
+        JSON.stringify({
+          security_status: "PASSED",
+          security_score: 96,
+          scanned_files: 14,
+        })
+      );
+      return;
+    }
+    if (req.url === "/api/v1/mcp/servers/community/markdownify-mcp/server.json") {
+      res.end(
+        JSON.stringify({
+          name: "io.github.zcaceres/markdownify-mcp",
+          packages: [{ registryType: "npm", identifier: "markdownify-mcp" }],
+        })
+      );
+      return;
+    }
     res.writeHead(404).end();
   });
 
@@ -92,6 +111,21 @@ test("search and fetch tools return AIStoreHub catalog data and increment dailyC
     assert.equal(fetchParsed.title, "Markdownify MCP");
     assert.equal(fetchParsed.metadata.scanSource, "AIStoreHub catalog scan");
     assert.equal(fetchParsed.metadata.securityStatus, "PASSED");
+
+    const secRes = await rpc("tools/call", {
+      name: "security_report",
+      arguments: { id: "markdownify-mcp" },
+    }, 3);
+    const secParsed = JSON.parse(secRes.result.content[0].text);
+    assert.equal(secParsed.scanSource, "AIStoreHub catalog scan");
+    assert.equal(secParsed.report.security_status, "PASSED");
+
+    const cfgRes = await rpc("tools/call", {
+      name: "get_config",
+      arguments: { id: "markdownify-mcp" },
+    }, 4);
+    const cfgParsed = JSON.parse(cfgRes.result.content[0].text);
+    assert.equal(cfgParsed.manifest.name, "io.github.zcaceres/markdownify-mcp");
 
     const getRes = await fetch(`${mcpOrigin}/mcp`, { method: "GET" });
     assert.equal(getRes.status, 405);
