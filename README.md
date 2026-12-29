@@ -1,5 +1,8 @@
 # AIStoreHub Discover MCP
 
+[![AIStoreHub](https://www.aistorehub.in/api/badge/system/community/catalog/skillsllm-discover?variant=mcp&style=flat)](https://www.aistorehub.in/community/catalog/skillsllm-discover)
+[![AIStoreHub Security Check](https://img.shields.io/badge/AIStoreHub-Security%20Audit-10b981?style=flat)](https://www.aistorehub.in/security-check)
+
 Find agent skills, MCP servers, and AI developer tools in the [AIStoreHub catalog](https://www.aistorehub.in/).
 
 ## Connect to the Remote MCP Server
